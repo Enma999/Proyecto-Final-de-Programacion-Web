@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recetario Digital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🍽️ Recetario Digital</h1>
+        <div class="stats" id="statsContainer">
+            Total de Recetas: <span id="totalRecetas">0</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="form-section">
+            <h2 id="formTitle">Añadir Nueva Receta</h2>
+            <form id="recetaForm">
+                <input type="hidden" id="recetaId">
+                
+                <div class="form-group">
+                    <label for="nombre">Nombre de la receta:</label>
+                    <input type="text" id="nombre" required minlength="3" placeholder="Ej. Tacos al Pastor">
+                </div>
+                
+                <div class="form-group">
+                    <label for="ingredientes">Ingredientes (separados por coma):</label>
+                    <textarea id="ingredientes" required minlength="10" placeholder="Ej. Carne, tortillas, piña..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="pasos">Pasos de preparación:</label>
+                    <textarea id="pasos" required minlength="10" placeholder="Ej. 1. Picar carne. 2. Cocinar..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tiempo">Tiempo de prep. (minutos):</label>
+                    <input type="number" id="tiempo" required min="1" placeholder="Ej. 30">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submitBtn">Guardar Receta</button>
+                    <button type="button" id="cancelBtn" class="hidden">Cancelar Edición</button>
+                </div>
+                <div id="formMensaje" class="mensaje hidden"></div>
+            </form>
+        </section>
+
+        <section class="list-section">
+            <div class="list-header">
+                <h2>Mis Recetas</h2>
+                <input type="text" id="buscador" placeholder="🔍 Buscar por nombre o ingrediente...">
+            </div>
+            
+            <div id="emptyState" class="hidden">No hay recetas guardadas aún.</div>
+            <div id="recetasGrid" class="grid"></div>
+        </section>
+    </main>
+
+    <div id="deleteModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>¿Estás seguro?</h3>
+            <p>¿Deseas eliminar esta receta permanentemente?</p>
+            <div class="modal-actions">
+                <button id="confirmDeleteBtn" class="btn-danger">Sí, eliminar</button>
+                <button id="cancelDeleteBtn">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
